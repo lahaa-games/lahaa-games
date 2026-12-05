@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lahaa Games — استوديو برمجة ألعاب مستقل</title>
+  <meta name="description" content="Lahaa Games استوديو برمجة ألعاب مستقل. نحن استوديو برمجة ألعاب مستقل نتمنى أن تستمتعو ب العابنا — ألعاب قيد تطوير." />
+  <meta name="keywords" content="Lahaa Games, استوديو برمجة ألعاب مستقل, برمجة ألعاب, ألعاب مستقلة, ألعاب قيد تطوير, indie game studio" />
+  <!-- تحميل خط Inter مع دعم العربية والأرقام -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            darkBg: '#121212',
+            lightBg: '#FFFFFF',
+            sunYellow: '#FFD600',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* أنماط مخصصة لدعم التوهج القوي حول الأيقونة والإطارات المفرغة والأنيميشن */
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* حركات وأنيميشن جذابة لموقع الألعاب */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(1.2deg);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(1.06);
+      }
+    }
+
+    @keyframes spinGear {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(180deg);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        transform: translateX(-120%) skewX(-18deg);
+      }
+      100% {
+        transform: translateX(220%) skewX(-18deg);
+      }
+    }
+
+    .anim-float {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+
+    .anim-pulse-glow {
+      animation: pulseGlow 2.8s ease-in-out infinite;
+    }
+
+    .anim-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .gear-btn:hover svg,
+    .gear-btn:focus-visible svg {
+      animation: spinGear 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* وميض خفيف يمر فوق الأزرار الرئيسية لجذب الانتباه */
+    .shine-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* زر تبديل الثيم مع هالة صفراء قوية عند المرور أو اللمس */
+    .theme-toggle-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      transition: transform 0.22s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .theme-toggle-btn:hover,
+    .theme-toggle-btn:focus-visible,
+    .theme-toggle-btn.is-glowing {
+      transform: scale(1.08);
+      box-shadow:
+        0 0 18px 4px rgba(255, 214, 0, 0.9),
+        0 0 38px 10px rgba(255, 214, 0, 0.6),
+        0 0 66px 18px rgba(255, 193, 7, 0.38);
+      outline: none;
+    }
+
+    .theme-toggle-btn:hover svg,
+    .theme-toggle-btn:focus-visible svg,
+    .theme-toggle-btn.is-glowing svg {
+      filter:
+        drop-shadow(0 0 10px rgba(255, 214, 0, 0.95))
+        drop-shadow(0 0 22px rgba(255, 214, 0, 0.78));
+    }
+
+    /* بطاقة مستطيلة بزوايا دائرية، إطار واضح والداخل شفاف/فاضي */
+    .hollow-rounded-card {
+      background-color: transparent;
+      border-radius: 22px;
+      border-width: 2px;
+      border-style: solid;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    html.dark .hollow-rounded-card {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    html.dark .hollow-rounded-card:hover {
+      border-color: #FFD600;
+      box-shadow: 0 0 24px rgba(255, 214, 0, 0.18);
+      transform: translateY(-4px);
+    }
+
+    html:not(.dark) .hollow-rounded-card {
+      border-color: rgba(18, 18, 18, 0.24);
+    }
+
+    html:not(.dark) .hollow-rounded-card:hover {
+      border-color: #121212;
+      box-shadow: 0 10px 26px rgba(18, 18, 18, 0.09);
+      transform: translateY(-4px);
+    }
+
+    /* تقليل الحركات لمن يفضل تقليل الحركة في جهازه */
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float,
+      .anim-pulse-glow,
+      .anim-fade-up,
+      .shine-btn::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-lightBg text-[#121212] dark:bg-darkBg dark:text-white min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي: شعار Lahaa Games في الأعلى/الرئيسية، واختيار اللغة + زر الترس في الزاوية اليسرى العلوية -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4">
+    <!-- شعار الموقع القابل للنقر للعودة إلى الصفحة الرئيسية (Home) -->
+    <button
+      id="homeLogoBtn"
+      type="button"
+      class="group text-start flex flex-col items-start gap-2 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 transition"
+      aria-label="العودة إلى الصفحة الرئيسية"
+    >
+      <!-- أيقونة المؤشر/الكنترولر الصغيرة فوق الشعار -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#121212]/20 dark:border-white/20 text-xs font-bold anim-float group-hover:border-yellow-400 transition">
+        <img
+          id="customCursorImg"
+          src=""
+          alt="مؤشر الألعاب"
+          class="hidden w-4 h-4 object-contain"
+        />
+        <svg id="cursorBadgeSvg" class="w-4 h-4" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 8L50 31L33 36L42 53L33 57L24 40L14 49V8Z" fill="#FFD600" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="25" cy="30" r="2.2" fill="#121212"/>
+          <circle cx="31" cy="28" r="2.2" fill="#121212"/>
+        </svg>
+        <span data-i18n="topBadge">الرئيسية • Lahaa Games</span>
+      </div>
+
+      <!-- شعار Lahaa Games Studio Games (جذع الخشب والفأس + الاسم) -->
+      <div class="flex items-center gap-3.5">
+        <img
+          id="customLogoImg"
+          src=""
+          alt="شعار Lahaa Games"
+          class="hidden h-14 sm:h-16 w-auto rounded-xl object-contain"
+        />
+        <div id="defaultLogoBox" class="flex items-center gap-3 px-3.5 py-2 rounded-2xl border-2 border-[#121212]/20 dark:border-white/25 group-hover:border-yellow-400 transition">
+          <svg class="w-11 h-11 sm:w-12 sm:h-12 shrink-0" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- جذع الشجرة -->
+            <path d="M30 82C33 66 35 48 34 34H54C53 48 55 66 59 82H30Z" fill="#8D6E63" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="44" cy="34" rx="10" ry="3.5" fill="#D7CCC8" stroke="currentColor" stroke-width="2"/>
+            <path d="M41 44V74M47 48V72" stroke="#5D4037" stroke-width="2" stroke-linecap="round"/>
+            <!-- مقبض الفأس ورأس الفأس -->
+            <path d="M51 31L78 13" stroke="#A1887F" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M38 22C34 26 34 33 38 37L47 31L38 22Z" fill="#CFD8DC" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+          </svg>
+          <div class="leading-tight">
+            <span class="block text-lg sm:text-xl font-extrabold tracking-tight group-hover:text-yellow-400 transition">Lahaa Games</span>
+            <span class="block text-[11px] sm:text-xs font-semibold opacity-70">Studio Games</span>
+          </div>
+        </div>
+      </div>
+    </button>
+
+    <!-- الزاوية اليسرى العلوية: اختيار اللغة (عربي / إنجليزي / فرنسي) + زر الترس لصفحة الإعدادات -->
+    <div dir="ltr" class="flex items-center gap-2.5 sm:gap-3 ms-auto">
+      <!-- قائمة اختيار اللغة: EN / AR / FR -->
+      <div class="inline-flex items-center p-1 rounded-2xl border-2 border-[#121212]/20 dark:border-white/25 bg-transparent backdrop-blur-sm" role="group" aria-label="Language switcher">
+        <button
+          type="button"
+          data-lang="en"
+          class="lang-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          data-lang="ar"
+          class="lang-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          عربي
+        </button>
+        <button
+          type="button"
+          data-lang="fr"
+          class="lang-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer"
+        >
+          FR
+        </button>
+      </div>
+
+      <!-- زر الترس (الإعدادات) بجانب اللغة وينقل لصفحة الإعدادات -->
+      <button
+        id="openSettingsBtn"
+        type="button"
+        class="gear-btn hollow-rounded-card p-2.5 sm:p-3 flex items-center justify-center cursor-pointer"
+        aria-label="الإعدادات"
+      >
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي متعدد الصفحات داخل نفس الملف -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex flex-col">
+
+    <!-- ==================== الصفحة 1: الرئيسية (Home) ==================== -->
+    <section id="page-home" class="space-y-8 anim-fade-up">
+
+      <!-- بانر ترحيبي مليء بالحركة والتفاعل -->
+      <div class="hollow-rounded-card p-6 sm:p-10 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div class="space-y-4 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-yellow-400/70 text-yellow-400 text-xs font-extrabold">
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 anim-pulse-glow"></span>
+              <span data-i18n="heroBadge">استوديو ألعاب مستقل • إصدار تفاعلي</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="heroTitle">
+              مرحباً بك في عالم Lahaa Games
+            </h2>
+
+            <p class="text-sm sm:text-base opacity-80 leading-relaxed" data-i18n="heroDesc">
+              تجربة بصرية سلسة مليئة بالحركة والانميشن، بدّل اللغة فوراً أو افتح صفحة الإعدادات لتخصيص الألوان والمؤثرات كما تحب.
+            </p>
+
+            <!-- زر الدخول إلى قائمة الألعاب مباشرة من الرئيسية أيضاً -->
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                class="go-games-btn shine-btn px-6 py-3.5 rounded-2xl bg-yellow-400 text-[#121212] font-extrabold text-sm sm:text-base hover:brightness-105 active:scale-95 transition cursor-pointer"
+                data-i18n="gamesBtn"
+              >
+                الألعاب
+              </button>
+              <button
+                type="button"
+                id="homeToSettingsBtn"
+                class="px-5 py-3.5 rounded-2xl border-2 border-[#121212]/25 dark:border-white/25 font-bold text-sm hover:border-yellow-400 active:scale-95 transition cursor-pointer"
+                data-i18n="settingsBtn"
+              >
+                الإعدادات
+              </button>
+            </div>
+          </div>
+
+          <!-- لوحة حركة تفاعلية ملفتة للأنظار على الجانب -->
+          <div class="hollow-rounded-card p-6 sm:w-80 shrink-0 flex flex-col items-center justify-center text-center gap-4 anim-float">
+            <div class="relative flex items-center justify-center">
+              <span class="absolute w-24 h-24 rounded-full bg-yellow-400/20 blur-xl anim-pulse-glow"></span>
+              <svg class="relative w-16 h-16 text-yellow-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="18" width="48" height="28" rx="14"></rect>
+                <path d="M20 32h8M24 28v8"></path>
+                <circle cx="40" cy="30" r="2.2" fill="currentColor"></circle>
+                <circle cx="46" cy="34" r="2.2" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div>
+              <p class="font-extrabold text-base" data-i18n="motionCardTitle">حركة حية ومستمرة</p>
+              <p class="text-xs opacity-75 mt-1" data-i18n="motionCardSub">اضغط على الشعار في أي وقت للعودة للرئيسية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم "معلومات عنا" المطلوب بالنص المحدد وزر الألعاب تحته -->
+      <div id="aboutSection" class="hollow-rounded-card p-6 sm:p-10 space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-yellow-400 anim-pulse-glow"></span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold" data-i18n="aboutTitle">معلومات عنا</h3>
+          </div>
+          <p class="text-base sm:text-lg font-semibold opacity-90 leading-relaxed" data-i18n="aboutBody">
+            نحن استوديو برمجة العاب مستقل نتمنتا ان تستمتعو ب العابنا
+          </p>
+        </div>
+
+        <!-- زر الألعاب / دخول لقائمة الألعاب -->
+        <div class="pt-1 flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            class="go-games-btn shine-btn px-7 py-3.5 rounded-2xl border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-[#121212] font-extrabold text-base active:scale-95 transition cursor-pointer"
+            data-i18n="gamesBtn"
+          >
+            الألعاب
+          </button>
+          <span class="text-xs sm:text-sm opacity-70" data-i18n="gamesHint">
+            انتقل إلى صفحة الألعاب للاطلاع على الحالة الحالية
+          </span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== الصفحة 2: صفحة الألعاب (شاشة بالوسط مكتوب عليها "قيد تطوير" بدون ألعاب) ==================== -->
+    <section id="page-games" class="hidden flex-1 flex flex-col justify-between gap-6 anim-fade-up">
+      <div class="flex items-center justify-between gap-4">
+        <button
+          type="button"
+          class="back-home-btn hollow-rounded-card px-4 py-2.5 text-sm font-bold inline-flex items-center gap-2 hover:border-yellow-400 active:scale-95 transition cursor-pointer"
+        >
+          <span>←</span>
+          <span data-i18n="backHome">العودة للرئيسية</span>
+        </button>
+      </div>
+
+      <!-- شاشة في الوسط تماماً بدون أي ألعاب مكتوب عليها "قيد تطوير" -->
+      <div class="flex-1 flex items-center justify-center py-12">
+        <div class="hollow-rounded-card px-8 py-14 sm:px-16 sm:py-20 text-center max-w-xl w-full space-y-5 anim-float">
+          <div class="mx-auto w-16 h-16 rounded-2xl border-2 border-yellow-400/70 flex items-center justify-center text-yellow-400 anim-pulse-glow">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-yellow-400" data-i18n="underDevelopment">
+            قيد تطوير
+          </h2>
+          <p class="text-sm sm:text-base opacity-75" data-i18n="underDevDesc">
+            نعمل حالياً على تجهيز مشاريعنا القادمة بكل شغف.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة 3: صفحة الإعدادات (تغيير خلفية داكن/فاتح + إعدادات إضافية + زر خروج للرئيسية) ==================== -->
+    <section id="page-settings" class="hidden space-y-6 anim-fade-up">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="settingsTitle">الإعدادات</h2>
+          <p class="text-sm opacity-75 mt-1" data-i18n="settingsSubtitle">تحكم بمظهر الموقع والحركات واللغة</p>
+        </div>
+
+        <!-- زر الخروج والعودة للصفحة الرئيسية -->
+        <button
+          id="exitSettingsBtn"
+          type="button"
+          class="back-home-btn px-5 py-3 rounded-2xl bg-yellow-400 text-[#121212] font-extrabold text-sm hover:brightness-105 active:scale-95 transition cursor-pointer inline-flex items-center gap-2"
+        >
+          <span>✕</span>
+          <span data-i18n="exitToHome">خروج إلى الرئيسية</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- إعداد 1: تغيير لون الخلفية (داكن / فاتح) مع الأيقونة الصفراء المتوهجة -->
+        <div class="hollow-rounded-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold" data-i18n="themeSettingTitle">لون الخلفية</h3>
+            <p class="text-sm opacity-75 leading-relaxed" data-i18n="themeSettingDesc">
+              اختر بين الوضع الداكن (#121212) أو الوضع الفاتح (#FFFFFF) مع توهج أصفر قوي عند المرور أو اللمس.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between gap-4 pt-2 border-t border-[#121212]/15 dark:border-white/15">
+            <div>
+              <span id="modeLabel" class="text-sm font-extrabold block">الوضع الداكن</span>
+              <span id="currentPaletteCode" class="text-xs opacity-70">داكن (#121212) / أبيض (#FFFFFF)</span>
+            </div>
+
+            <button
+              id="themeToggleBtn"
+              type="button"
+              class="theme-toggle-btn p-2.5 border border-yellow-400/50 bg-transparent"
+              aria-label="تبديل الوضع الداكن أو الفاتح"
+            >
+              <img
+                id="customIconImg"
+                src=""
+                alt="أيقونة التبديل"
+                class="hidden w-12 h-8 object-contain rounded-full transition-transform duration-300"
+              />
+              <svg id="themeIconSvg" class="w-14 h-8 transition-transform duration-300" viewBox="0 0 96 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- الهلال الأصفر على اليسار -->
+                <path d="M26 11C18.8203 11 13 16.8203 13 24C13 31.1797 18.8203 37 26 37C29.44 37 32.569 35.663 34.89 33.48C29.66 32.84 25.6 28.38 25.6 23C25.6 17.62 29.66 13.16 34.89 12.52C32.569 10.337 29.44 9 26 9V11Z" fill="#FFD600"/>
+                <!-- علامة القسمة المائلة / في المنتصف -->
+                <line x1="42" y1="36" x2="54" y2="12" stroke="#FFD600" stroke-width="4" stroke-linecap="round"/>
+                <!-- الشمس البسيطة الصفراء على اليمين -->
+                <circle cx="72" cy="24" r="7.5" fill="#FFD600"/>
+                <line x1="72" y1="10" x2="72" y2="13.5" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+                <line x1="72" y1="34.5" x2="72" y2="38" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+                <line x1="58" y1="24" x2="61.5" y2="24" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+                <line x1="82.5" y1="24" x2="86" y2="24" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+                <line x1="62.1" y1="14.1" x2="64.6" y2="16.6" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+                <line x1="79.4" y1="31.4" x2="81.9" y2="33.9" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+                <line x1="81.9" y1="14.1" x2="79.4" y2="16.6" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+                <line x1="64.6" y1="31.4" x2="62.1" y2="33.9" stroke="#FFD600" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- إعداد 2: مستوى الحركة والانميشن -->
+        <div class="hollow-rounded-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold" data-i18n="animSettingTitle">حركة الموقع والانميشن</h3>
+            <p class="text-sm opacity-75 leading-relaxed" data-i18n="animSettingDesc">
+              فعّل أو أوقف الحركات العائمة والوميض التفاعلي في الموقع حسب راحتك.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[#121212]/15 dark:border-white/15">
+            <span class="text-sm font-bold" data-i18n="animToggleLabel">تفعيل الحركات التفاعلية</span>
+            <button
+              id="toggleMotionBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl border-2 border-yellow-400 text-yellow-400 font-bold text-xs hover:bg-yellow-400 hover:text-[#121212] transition cursor-pointer"
+            >
+              ON
+            </button>
+          </div>
+        </div>
+
+        <!-- إعداد 3: اللغة السريعة -->
+        <div class="hollow-rounded-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold" data-i18n="langSettingTitle">اللغة</h3>
+            <p class="text-sm opacity-75 leading-relaxed" data-i18n="langSettingDesc">
+              تبديل فوري بين العربية والإنجليزية والفرنسية مع ضبط اتجاه الصفحة تلقائياً.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-[#121212]/15 dark:border-white/15">
+            <button type="button" data-lang="ar" class="lang-btn flex-1 py-2 rounded-xl border border-[#121212]/25 dark:border-white/25 text-xs font-extrabold cursor-pointer">العربية</button>
+            <button type="button" data-lang="en" class="lang-btn flex-1 py-2 rounded-xl border border-[#121212]/25 dark:border-white/25 text-xs font-extrabold cursor-pointer">English</button>
+            <button type="button" data-lang="fr" class="lang-btn flex-1 py-2 rounded-xl border border-[#121212]/25 dark:border-white/25 text-xs font-extrabold cursor-pointer">Français</button>
+          </div>
+        </div>
+
+        <!-- إعداد 4: صوت النقر التفاعلي (Web Audio API بدون ملفات خارجية) -->
+        <div class="hollow-rounded-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold" data-i18n="soundSettingTitle">أصوات الأزرار</h3>
+            <p class="text-sm opacity-75 leading-relaxed" data-i18n="soundSettingDesc">
+              صوت نقرة خفيف وممتع عند الضغط على الأزرار والتنقل بين الصفحات.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[#121212]/15 dark:border-white/15">
+            <span class="text-sm font-bold" data-i18n="soundToggleLabel">صوت النقر</span>
+            <button
+              id="toggleSoundBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl border-2 border-yellow-400 text-yellow-400 font-bold text-xs hover:bg-yellow-400 hover:text-[#121212] transition cursor-pointer"
+            >
+              ON
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط رسائل نظيف بديل عن alert() -->
+    <div
+      id="statusBanner"
+      role="status"
+      class="mt-8 hollow-rounded-card px-5 py-3.5 flex items-center justify-between gap-4 text-xs sm:text-sm font-medium"
+    >
+      <span id="statusText">جاهز — اضغط على الشعار للعودة للرئيسية أو استخدم أزرار اللغة والترس بالأعلى.</span>
+      <button
+        id="clearStatusBtn"
+        type="button"
+        class="text-xs underline opacity-75 hover:opacity-100 shrink-0 cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[#121212]/15 dark:border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs opacity-75">
+    <span>Lahaa Games — Studio Games</span>
+    <span id="footerPageIndicator">الصفحة الحالية: الرئيسية</span>
+  </footer>
+
+  <script>
+    (function () {
+      // روابط صور مخصصة اختيارية (يمكنك وضع روابط مباشرة هنا عند توفرها)
+      const CUSTOM_LOGO_URL = "";
+      const CUSTOM_CURSOR_URL = "";
+      const CUSTOM_ICON_URL = "";
+
+      // نصوص الترجمة للعربية والإنجليزية والفرنسية
+      const TRANSLATIONS = {
+        ar: {
+          dir: 'rtl',
+          langAttr: 'ar',
+          topBadge: 'الرئيسية • Lahaa Games',
+          heroBadge: 'استوديو ألعاب مستقل • إصدار تفاعلي',
+          heroTitle: 'مرحباً بك في عالم Lahaa Games',
+          heroDesc: 'تجربة بصرية سلسة مليئة بالحركة والانميشن، بدّل اللغة فوراً أو افتح صفحة الإعدادات لتخصيص الألوان والمؤثرات كما تحب.',
+          gamesBtn: 'الألعاب',
+          settingsBtn: 'الإعدادات',
+          motionCardTitle: 'حركة حية ومستمرة',
+          motionCardSub: 'اضغط على الشعار في أي وقت للعودة للرئيسية',
+          aboutTitle: 'معلومات عنا',
+          aboutBody: 'نحن استوديو برمجة العاب مستقل نتمنتا ان تستمتعو ب العابنا',
+          gamesHint: 'انتقل إلى صفحة الألعاب للاطلاع على الحالة الحالية',
+          backHome: 'العودة للرئيسية',
+          underDevelopment: 'قيد تطوير',
+          underDevDesc: 'نعمل حالياً على تجهيز مشاريعنا القادمة بكل شغف.',
+          settingsTitle: 'الإعدادات',
+          settingsSubtitle: 'تحكم بمظهر الموقع والحركات واللغة',
+          exitToHome: 'خروج إلى الرئيسية',
+          themeSettingTitle: 'لون الخلفية',
+          themeSettingDesc: 'اختر بين الوضع الداكن (#121212) أو الوضع الفاتح (#FFFFFF) مع توهج أصفر قوي عند المرور أو اللمس.',
+          modeDark: 'الوضع الداكن',
+          modeLight: 'الوضع الفاتح',
+          paletteDark: 'داكن (#121212) / أبيض (#FFFFFF)',
+          paletteLight: 'فاتح (#FFFFFF) / داكن (#121212)',
+          animSettingTitle: 'حركة الموقع والانميشن',
+          animSettingDesc: 'فعّل أو أوقف الحركات العائمة والوميض التفاعلي في الموقع حسب راحتك.',
+          animToggleLabel: 'تفعيل الحركات التفاعلية',
+          langSettingTitle: 'اللغة',
+          langSettingDesc: 'تبديل فوري بين العربية والإنجليزية والفرنسية مع ضبط اتجاه الصفحة تلقائياً.',
+          soundSettingTitle: 'أصوات الأزرار',
+          soundSettingDesc: 'صوت نقرة خفيف وممتع عند الضغط على الأزرار والتنقل بين الصفحات.',
+          soundToggleLabel: 'صوت النقر',
+          pageHomeName: 'الرئيسية',
+          pageGamesName: 'الألعاب',
+          pageSettingsName: 'الإعدادات',
+          footerPrefix: 'الصفحة الحالية: ',
+          statusHome: 'أنت الآن في الصفحة الرئيسية.',
+          statusGames: 'تم فتح صفحة الألعاب — الحالة الحالية: قيد تطوير.',
+          statusSettings: 'تم فتح صفحة الإعدادات.',
+          statusLangChanged: 'تم تغيير اللغة إلى العربية.',
+        },
+        en: {
+          dir: 'ltr',
+          langAttr: 'en',
+          topBadge: 'Home • Lahaa Games',
+          heroBadge: 'Indie Game Studio • Interactive Edition',
+          heroTitle: 'Welcome to Lahaa Games',
+          heroDesc: 'A smooth, motion-rich experience built for gamers. Switch languages anytime or open Settings to customize colors and effects.',
+          gamesBtn: 'Games',
+          settingsBtn: 'Settings',
+          motionCardTitle: 'Live & Smooth Motion',
+          motionCardSub: 'Click the logo anytime to return to Home',
+          aboutTitle: 'About Us',
+          aboutBody: 'We are an independent game development studio and we hope you enjoy our games.',
+          gamesHint: 'Open the Games page to check the current status',
+          backHome: 'Back to Home',
+          underDevelopment: 'Under Development',
+          underDevDesc: 'We are currently working on our upcoming titles with passion.',
+          settingsTitle: 'Settings',
+          settingsSubtitle: 'Customize appearance, animations, and language',
+          exitToHome: 'Exit to Home',
+          themeSettingTitle: 'Background Color',
+          themeSettingDesc: 'Switch between Dark (#121212) and Light (#FFFFFF) with a strong yellow glow on hover or touch.',
+          modeDark: 'Dark Mode',
+          modeLight: 'Light Mode',
+          paletteDark: 'Dark (#121212) / White (#FFFFFF)',
+          paletteLight: 'Light (#FFFFFF) / Dark (#121212)',
+          animSettingTitle: 'Site Animations',
+          animSettingDesc: 'Enable or pause floating and glowing animations across the site.',
+          animToggleLabel: 'Interactive Animations',
+          langSettingTitle: 'Language',
+          langSettingDesc: 'Instant switching between English, Arabic, and French with automatic layout direction.',
+          soundSettingTitle: 'Button Sounds',
+          soundSettingDesc: 'Subtle click feedback when pressing buttons and navigating pages.',
+          soundToggleLabel: 'Click Sound',
+          pageHomeName: 'Home',
+          pageGamesName: 'Games',
+          pageSettingsName: 'Settings',
+          footerPrefix: 'Current Page: ',
+          statusHome: 'You are now on the Home page.',
+          statusGames: 'Opened Games page — Status: Under Development.',
+          statusSettings: 'Opened Settings page.',
+          statusLangChanged: 'Language switched to English.',
+        },
+        fr: {
+          dir: 'ltr',
+          langAttr: 'fr',
+          topBadge: 'Accueil • Lahaa Games',
+          heroBadge: 'Studio de Jeux Indépendant • Édition Interactive',
+          heroTitle: 'Bienvenue chez Lahaa Games',
+          heroDesc: 'Une expérience fluide et animée. Changez de langue à tout moment ou ouvrez les Paramètres pour personnaliser les couleurs et effets.',
+          gamesBtn: 'Jeux',
+          settingsBtn: 'Paramètres',
+          motionCardTitle: 'Animation Fluide',
+          motionCardSub: 'Cliquez sur le logo à tout moment pour revenir à l’accueil',
+          aboutTitle: 'À propos de nous',
+          aboutBody: 'Nous sommes un studio de développement de jeux indépendant et nous espérons que vous apprécierez nos jeux.',
+          gamesHint: 'Accédez à la page Jeux pour voir l’état actuel',
+          backHome: 'Retour à l’accueil',
+          underDevelopment: 'En cours de développement',
+          underDevDesc: 'Nous préparons actuellement nos prochains jeux avec passion.',
+          settingsTitle: 'Paramètres',
+          settingsSubtitle: 'Personnalisez l’apparence, les animations et la langue',
+          exitToHome: 'Quitter vers l’accueil',
+          themeSettingTitle: 'Couleur d’arrière-plan',
+          themeSettingDesc: 'Choisissez entre le mode Sombre (#121212) et Clair (#FFFFFF) avec un fort halo jaune au survol ou au toucher.',
+          modeDark: 'Mode Sombre',
+          modeLight: 'Mode Clair',
+          paletteDark: 'Sombre (#121212) / Blanc (#FFFFFF)',
+          paletteLight: 'Clair (#FFFFFF) / Sombre (#121212)',
+          animSettingTitle: 'Animations du site',
+          animSettingDesc: 'Activez ou mettez en pause les animations fluides sur le site.',
+          animToggleLabel: 'Animations interactives',
+          langSettingTitle: 'Langue',
+          langSettingDesc: 'Changement instantané entre le français, l’arabe et l’anglais avec adaptation de la direction.',
+          soundSettingTitle: 'Sons des boutons',
+          soundSettingDesc: 'Retour sonore léger lors du clic sur les boutons et pages.',
+          soundToggleLabel: 'Son de clic',
+          pageHomeName: 'Accueil',
+          pageGamesName: 'Jeux',
+          pageSettingsName: 'Paramètres',
+          footerPrefix: 'Page actuelle : ',
+          statusHome: 'Vous êtes sur la page d’accueil.',
+          statusGames: 'Page Jeux ouverte — État : En cours de développement.',
+          statusSettings: 'Page Paramètres ouverte.',
+          statusLangChanged: 'Langue changée en français.',
+        },
+      };
+
+      // عناصر الصفحة الرئيسية
+      const htmlEl = document.documentElement;
+      const homeLogoBtn = document.getElementById('homeLogoBtn');
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      const homeToSettingsBtn = document.getElementById('homeToSettingsBtn');
+      const exitSettingsBtn = document.getElementById('exitSettingsBtn');
+      const goGamesBtns = document.querySelectorAll('.go-games-btn');
+      const backHomeBtns = document.querySelectorAll('.back-home-btn');
+      const langBtns = document.querySelectorAll('.lang-btn');
+
+      // عناصر الصفحات
+      const pageHome = document.getElementById('page-home');
+      const pageGames = document.getElementById('page-games');
+      const pageSettings = document.getElementById('page-settings');
+      const footerPageIndicator = document.getElementById('footerPageIndicator');
+
+      // عناصر الثيم والإعدادات والحالة
+      const toggleBtn = document.getElementById('themeToggleBtn');
+      const modeLabel = document.getElementById('modeLabel');
+      const paletteCodeEl = document.getElementById('currentPaletteCode');
+      const iconSvg = document.getElementById('themeIconSvg');
+      const customIconImg = document.getElementById('customIconImg');
+      const customLogoImg = document.getElementById('customLogoImg');
+      const defaultLogoBox = document.getElementById('defaultLogoBox');
+      const customCursorImg = document.getElementById('customCursorImg');
+      const cursorBadgeSvg = document.getElementById('cursorBadgeSvg');
+      const toggleMotionBtn = document.getElementById('toggleMotionBtn');
+      const toggleSoundBtn = document.getElementById('toggleSoundBtn');
+      const statusBanner = document.getElementById('statusBanner');
+      const statusText = document.getElementById('statusText');
+      const clearStatusBtn = document.getElementById('clearStatusBtn');
+
+      // حالة التطبيق الحالية
+      let currentLang = 'ar';
+      let currentPage = 'home'; // 'home' | 'games' | 'settings'
+      let isDark = true;
+      let motionEnabled = true;
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      /**
+       * تشغيل صوت نقرة خفيف عبر Web Audio API عند تفعيل الأصوات
+       */
+      function playClickTone() {
+        if (!soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(840, audioCtx.currentTime + 0.06);
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.075);
+        } catch (_) {
+          // تجاهل أخطاء الصوت في المتصفحات المقيدة
+        }
+      }
+
+      /**
+       * إظهار رسالة حالة نظيفة في الأسفل
+       */
+      function showStatus(msg) {
+        if (!statusText || !statusBanner) return;
+        statusText.textContent = msg;
+        statusBanner.classList.remove('hidden');
+      }
+
+      /**
+       * تهيئة أي صور مخصصة في حال تم تزويد رابط مباشر لها مع معالجة الخطأ
+       */
+      function setupCustomAssets() {
+        const bindImage = (imgEl, fallbackEl, url) => {
+          if (!imgEl || !fallbackEl) return;
+          const cleanUrl = (url || '').trim();
+          if (!cleanUrl) {
+            imgEl.classList.add('hidden');
+            fallbackEl.classList.remove('hidden');
+            return;
+          }
+          imgEl.onerror = function () {
+            imgEl.classList.add('hidden');
+            fallbackEl.classList.remove('hidden');
+          };
+          imgEl.onload = function () {
+            fallbackEl.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+          };
+          imgEl.src = cleanUrl;
+        };
+
+        bindImage(customLogoImg, defaultLogoBox, CUSTOM_LOGO_URL);
+        bindImage(customCursorImg, cursorBadgeSvg, CUSTOM_CURSOR_URL);
+        bindImage(customIconImg, iconSvg, CUSTOM_ICON_URL);
+      }
+
+      /**
+       * تطبيق اللغة والاتجاه على عناصر الواجهة
+       */
+      function applyLanguage(notifyChange) {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+        htmlEl.setAttribute('lang', dict.langAttr);
+        htmlEl.setAttribute('dir', dict.dir);
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (key && dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        langBtns.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-lang') === currentLang;
+          if (isActive) {
+            btn.classList.add('bg-yellow-400', 'text-[#121212]');
+          } else {
+            btn.classList.remove('bg-yellow-400', 'text-[#121212]');
+          }
+        });
+
+        applyThemeLabels();
+        updateFooterIndicator();
+
+        if (notifyChange) {
+          showStatus(dict.statusLangChanged);
+        }
+      }
+
+      /**
+       * تحديث نصوص حالة الوضع الداكن/الفاتح حسب اللغة الحالية
+       */
+      function applyThemeLabels() {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+        if (modeLabel) {
+          modeLabel.textContent = isDark ? dict.modeDark : dict.modeLight;
+        }
+        if (paletteCodeEl) {
+          paletteCodeEl.textContent = isDark ? dict.paletteDark : dict.paletteLight;
+        }
+      }
+
+      /**
+       * تطبيق اللون الداكن (#121212) أو الفاتح (#FFFFFF) على الصفحة
+       */
+      function applyTheme() {
+        try {
+          const activeIconEl = customIconImg && !customIconImg.classList.contains('hidden')
+            ? customIconImg
+            : iconSvg;
+
+          if (isDark) {
+            htmlEl.classList.add('dark');
+            if (activeIconEl) activeIconEl.style.transform = 'rotate(0deg)';
+          } else {
+            htmlEl.classList.remove('dark');
+            if (activeIconEl) activeIconEl.style.transform = 'rotate(18deg)';
+          }
+          applyThemeLabels();
+        } catch (err) {
+          console.error('خطأ في تطبيق الثيم:', err);
+        }
+      }
+
+      /**
+       * تحديث مؤشر الصفحة في الفوتر
+       */
+      function updateFooterIndicator() {
+        if (!footerPageIndicator) return;
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+        let pageLabel = dict.pageHomeName;
+        if (currentPage === 'games') pageLabel = dict.pageGamesName;
+        if (currentPage === 'settings') pageLabel = dict.pageSettingsName;
+        footerPageIndicator.textContent = dict.footerPrefix + pageLabel;
+      }
+
+      /**
+       * التنقل بين الصفحات الثلاث: الرئيسية ('home')، الألعاب ('games')، الإعدادات ('settings')
+       */
+      function navigateTo(targetPage) {
+        currentPage = targetPage;
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+
+        pageHome.classList.add('hidden');
+        pageGames.classList.add('hidden');
+        pageSettings.classList.add('hidden');
+
+        if (targetPage === 'games') {
+          pageGames.classList.remove('hidden');
+          showStatus(dict.statusGames);
+        } else if (targetPage === 'settings') {
+          pageSettings.classList.remove('hidden');
+          showStatus(dict.statusSettings);
+        } else {
+          currentPage = 'home';
+          pageHome.classList.remove('hidden');
+          showStatus(dict.statusHome);
+        }
+
+        updateFooterIndicator();
+        window.scrollTo({ top: 0, behavior: motionEnabled ? 'smooth' : 'auto' });
+      }
+
+      // أحداث التنقل للشعار والأزرار
+      if (homeLogoBtn) {
+        homeLogoBtn.addEventListener('click', function () {
+          playClickTone();
+          navigateTo('home');
+        });
+      }
+
+      if (openSettingsBtn) {
+        openSettingsBtn.addEventListener('click', function () {
+          playClickTone();
+          navigateTo('settings');
+        });
+      }
+
+      if (homeToSettingsBtn) {
+        homeToSettingsBtn.addEventListener('click', function () {
+          playClickTone();
+          navigateTo('settings');
+        });
+      }
+
+      if (exitSettingsBtn) {
+        exitSettingsBtn.addEventListener('click', function () {
+          playClickTone();
+          navigateTo('home');
+        });
+      }
+
+      goGamesBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          playClickTone();
+          navigateTo('games');
+        });
+      });
+
+      backHomeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          playClickTone();
+          navigateTo('home');
+        });
+      });
+
+      // أحداث تغيير اللغة (عربي / إنجليزي / فرنسي)
+      langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const chosenLang = btn.getAttribute('data-lang');
+          if (chosenLang && TRANSLATIONS[chosenLang]) {
+            currentLang = chosenLang;
+            playClickTone();
+            applyLanguage(true);
+          }
+        });
+      });
+
+      // زر تبديل الوضع الداكن / الفاتح بالأيقونة الصفراء المتوهجة
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          isDark = !isDark;
+          playClickTone();
+          applyTheme();
+        });
+
+        toggleBtn.addEventListener(
+          'touchstart',
+          function () {
+            toggleBtn.classList.add('is-glowing');
+          },
+          { passive: true }
+        );
+
+        toggleBtn.addEventListener('touchend', function () {
+          setTimeout(function () {
+            toggleBtn.classList.remove('is-glowing');
+          }, 450);
+        });
+      }
+
+      // إعداد تفعيل/إيقاف الحركات والانميشن
+      if (toggleMotionBtn) {
+        toggleMotionBtn.addEventListener('click', function () {
+          motionEnabled = !motionEnabled;
+          playClickTone();
+          toggleMotionBtn.textContent = motionEnabled ? 'ON' : 'OFF';
+          document.querySelectorAll('.anim-float, .anim-pulse-glow, .shine-btn').forEach(function (el) {
+            if (motionEnabled) {
+              el.classList.remove('opacity-100');
+              el.style.animationPlayState = 'running';
+            } else {
+              el.style.animationPlayState = 'paused';
+            }
+          });
+        });
+      }
+
+      // إعداد تفعيل/إيقاف صوت النقر
+      if (toggleSoundBtn) {
+        toggleSoundBtn.addEventListener('click', function () {
+          soundEnabled = !soundEnabled;
+          if (soundEnabled) playClickTone();
+          toggleSoundBtn.textContent = soundEnabled ? 'ON' : 'OFF';
+        });
+      }
+
+      // إخفاء شريط الحالة
+      if (clearStatusBtn && statusBanner) {
+        clearStatusBtn.addEventListener('click', function () {
+          statusBanner.classList.add('hidden');
+        });
+      }
+
+      // تهيئة أولية عند تحميل الصفحة
+      setupCustomAssets();
+      applyLanguage(false);
+      applyTheme();
+      navigateTo('home');
+    })();
+  </script>
+</body>
+</html>
